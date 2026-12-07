@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b12">
+<title>MINDCORE — AI Control Platform</title>
+<style>
+:root {
+  --bg:#090b12;
+  --panel:#111520;
+  --panel2:#171d2b;
+  --line:#252d40;
+  --text:#f2f5ff;
+  --muted:#8993a9;
+  --blue:#7194ff;
+  --violet:#a58aff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{
+  width:250px;background:#0d111b;border-right:1px solid var(--line);
+  padding:25px 17px;display:flex;flex-direction:column;flex-shrink:0;
+}
+.logo{font-size:23px;font-weight:850;letter-spacing:2px}
+.logo span{color:var(--blue)}
+.sublogo{font-size:9px;color:var(--muted);letter-spacing:3px;margin-top:5px}
+.navtitle{font-size:10px;color:#64718a;letter-spacing:1.5px;margin:35px 10px 12px}
+.nav{
+  border:0;background:transparent;color:#aab4c9;width:100%;
+  padding:12px;border-radius:10px;text-align:left;margin:3px 0;
+}
+.nav.active,.nav:hover{background:#1a2233;color:white}
+.nav.active{box-shadow:inset 2px 0 var(--blue)}
+.sidebottom{margin-top:auto;border:1px solid var(--line);border-radius:13px;padding:14px}
+.sidebottom small{color:var(--muted)}
+.main{flex:1;min-width:0;padding:30px 38px;max-width:1500px;margin:auto;width:100%}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:35px}
+.eyebrow{color:var(--blue);font-size:10px;letter-spacing:2px;font-weight:700}
+h1{font-size:clamp(25px,4vw,38px);margin:8px 0}
+.subtitle{color:var(--muted);font-size:13px}
+.status{font-size:11px;border:1px solid var(--line);padding:9px 13px;border-radius:30px;color:#a8d9c0}
+.section-title{font-size:14px;margin:25px 0 13px}
+.models{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.model{
+  text-align:left;background:var(--panel);border:1px solid var(--line);
+  padding:17px;border-radius:15px;color:var(--text);transition:.2s;
+}
+.model:hover{border-color:#586b9a;transform:translateY(-2px)}
+.model.selected{border-color:var(--blue);background:#172039;box-shadow:0 0 25px #527cff18}
+.model-icon{font-size:22px;margin-bottom:13px}
+.model strong{display:block;font-size:14px}
+.model small{display:block;color:var(--muted);font-size:11px;margin-top:6px}
+.workspace{
+  display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);
+  gap:17px;margin-top:18px;align-items:start;
+}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.panelhead strong{font-size:14px}
+.tag{font-size:10px;color:#aebeff;background:#202b48;padding:6px 9px;border-radius:20px}
+.tabs{display:flex;gap:6px;overflow:auto;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.tab{
+  white-space:nowrap;border:0;background:transparent;color:var(--muted);
+  padding:9px 11px;border-radius:8px;font-size:11px;
+}
+.tab.active{background:#202a40;color:white}
+.field{margin-top:17px}
+.field label{font-size:11px;color:#b4bfd2;display:block;margin-bottom:8px}
+input,textarea,select{
+  width:100%;background:#0c111b;color:white;border:1px solid var(--line);
+  border-radius:9px;padding:12px;outline:none;
+}
+input:focus,textarea:focus,select:focus{border-color:var(--blue)}
+textarea{resize:vertical;min-height:105px;line-height:1.55}
+select{cursor:pointer}
+input[type=range]{padding:0;accent-color:var(--blue)}
+.rangeinfo{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-top:7px}
+.primary{
+  background:linear-gradient(110deg,#648aff,#9475f3);border:0;color:white;
+  padding:12px 17px;border-radius:9px;font-weight:700;font-size:12px;
+}
+.secondary{
+  background:#1b2333;border:1px solid var(--line);color:#dce4f7;
+  padding:11px 14px;border-radius:9px;font-size:11px;
+}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.output{
+  min-height:230px;white-space:pre-wrap;line-height:1.65;font-size:12px;
+  color:#cbd5eb;background:#0b1019;border:1px solid var(--line);
+  padding:14px;border-radius:10px;overflow-wrap:anywhere;
+}
+.hint{font-size:10px;color:var(--muted);line-height:1.6;margin-top:13px}
+.feature{padding:13px 0;border-bottom:1px solid var(--line)}
+.feature:last-child{border:0}
+.feature strong{font-size:12px}
+.feature p{font-size:11px;color:var(--muted);line-height:1.5;margin:6px 0 0}
+.mobiletop{display:none}
+@media(max-width:850px){
+ .sidebar{width:205px}
+ .main{padding:25px 20px}
+ .models{grid-template-columns:repeat(2,1fr)}
+ .workspace{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ .app{display:block}
+ .sidebar{width:100%;padding:14px 17px;border-right:0;border-bottom:1px solid var(--line)}
+ .logo{font-size:19px}
+ .sublogo{font-size:8px}
+ .sidebar .navtitle,.sidebar .nav,.sidebottom{display:none}
+ .main{padding:22px 15px}
+ .top{margin-bottom:22px}
+ .status{font-size:9px}
+ .models{gap:8px}
+ .model{padding:13px}
+ .panel{padding:15px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="logo">MIND<span>CORE</span></div>
+    <div class="sublogo">AI CONTROL PLATFORM</div>
+    <div class="navtitle">WORKSPACE</div>
+    <button class="nav active">◈ Model Studio</button>
+    <button class="nav">⌘ Prompt Library</button>
+    <button class="nav">◉ My Workflows</button>
+    <button class="nav">▤ Saved Profiles</button>
+    <div class="navtitle">PLATFORM</div>
+    <button class="nav">◇ Model Explorer</button>
+    <button class="nav">⚙ Settings</button>
+    <div class="sidebottom">
+      <small>YOUR WORKSPACE</small>
+      <p style="font-size:12px;margin-bottom:4px">Personal edition</p>
+      <small>Prototype v0.1</small>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <div>
+        <div class="eyebrow">INTELLIGENCE WORKSPACE</div>
+        <h1>Model Studio</h1>
+        <div class="subtitle">Build better instructions for every AI model.</div>
+      </div>
+      <div class="status">● Local workspace</div>
+    </div>
+
+    <div class="section-title">01 / SELECT YOUR MODEL</div>
+    <div class="models" id="models">
+      <button class="model selected" data-model="ChatGPT">
+        <div class="model-icon">✳</div>
+        <strong>ChatGPT</strong><small>OpenAI · General intelligence</small>
+      </button>
+      <button class="model" data-model="Claude">
+        <div class="model-icon">◈</div>
+        <strong>Claude</strong><small>Anthropic · Analysis & writing</small>
+      </button>
+      <button class="model" data-model="Gemini">
+        <div class="model-icon">✦</div>
+        <strong>Gemini</strong><small>Google · Multimodal tasks</small>
+      </button>
+      <button class="model" data-model="DeepSeek">
+        <div class="model-icon">⌘</div>
+        <strong>DeepSeek</strong><small>Reasoning & development</small>
+      </button>
+    </div>
+
+    <div class="section-title">02 / CONFIGURE YOUR MODEL</div>
+    <div class="workspace">
+      <section class="panel">
+        <div class="panelhead">
+          <strong id="studioTitle">ChatGPT Configuration</strong>
+          <span class="tag">MODEL PROFILE</span>
+        </div>
+        <div class="tabs">
+          <button class="tab active" data-tab="behavior">Behavior</button>
+          <button class="tab" data-tab="task">Task</button>
+          <button class="tab" data-tab="context">Context</button>
+          <button class="tab" data-tab="response">Response</button>
+        </div>
+
+        <div id="formArea">
+          <div class="field">
+            <label>ROLE / IDENTITY</label>
+            <input id="role" value="Expert assistant and strategic problem solver">
+          </div>
+          <div class="field">
+            <label>COMMUNICATION STYLE</label>
+            <select id="style">
+              <option>Professional and clear</option>
+              <option>Friendly and conversational</option>
+              <option>Academic and precise</option>
+              <option>Creative and expressive</option>
+              <option>Concise and direct</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>REASONING DEPTH</label>
+            <input id="depth" type="range" min="1" max="5" value="4">
+            <div class="rangeinfo"><span>Concise</span><span id="depthValue">4 / 5</span><span>Detailed</span></div>
+          </div>
+          <div class="field">
+            <label>PRIMARY OBJECTIVE</label>
+            <textarea id="objective">Provide accurate, useful answers. Identify assumptions, explain complex topics clearly and suggest practical next steps.</textarea>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="primary" id="generate">✦ Generate configuration</button>
+          <button class="secondary" id="reset">Reset</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panelhead">
+          <strong>Configuration Output</strong>
+          <span class="tag">LIVE PREVIEW</span>
+        </div>
+        <div class="output" id="output">Your personalized model configuration will appear here.
+
+Select your model, customize the settings and generate your configuration.</div>
+        <div class="actions">
+          <button class="secondary" id="copy">Copy text</button>
+          <button class="secondary" id="download">Export .txt</button>
+        </div>
+        <div class="hint">MINDCORE creates model-specific instructions. Apply the generated configuration in the selected AI service. This prototype does not directly change hidden model settings or connect to external APIs.</div>
+      </section>
+    </div>
+
+    <div class="section-title">03 / MODEL CAPABILITIES</div>
+    <section class="panel" id="capabilities">
+      <div class="feature"><strong>Adaptive instruction design</strong><p>Instructions tailored to the selected model and task.</p></div>
+      <div class="feature"><strong>Context optimization</strong><p>Organize relevant information and reduce ambiguity.</p></div>
+      <div class="feature"><strong>Output control</strong><p>Define structure, tone, detail and expected deliverables.</p></div>
+    </section>
+    <p class="hint">MINDCORE · Independent AI configuration workspace · Prototype 0.1</p>
+  </main>
+</div>
+
+<script>
+const modelData = {
+ ChatGPT:{
+  role:"Expert assistant and strategic problem solver",
+  objective:"Provide accurate, useful answers. Identify assumptions, explain complex topics clearly and suggest practical next steps.",
+  capabilities:["Custom instruction design","Structured output generation","Task decomposition"]
+ },
+ Claude:{
+  role:"Analytical researcher and thoughtful writing partner",
+  objective:"Analyze information carefully, preserve important context, distinguish facts from assumptions and produce well-structured work.",
+  capabilities:["Long-context organization","Document analysis instructions","Nuanced writing and critique"]
+ },
+ Gemini:{
+  role:"Multimodal research and creative assistant",
+  objective:"Combine structured reasoning with visual and textual context. Explain findings clearly and identify missing information.",
+  capabilities:["Multimodal task planning","Research structuring","Creative exploration"]
+ },
+ DeepSeek:{
+  role:"Technical analyst and software engineering assistant",
+  objective:"Break complex technical problems into verifiable steps. Explain assumptions, edge cases and testing requirements.",
+  capabilities:["Technical task decomposition","Code review instructions","Logic and verification"]
+ }
+};
+
+let currentModel="ChatGPT";
+let currentTab="behavior";
+
+const $=id=>document.getElementById(id);
+
+document.querySelectorAll(".model").forEach(button=>{
+ button.addEventListener("click",()=>{
+  currentModel=button.dataset.model;
+  document.querySelectorAll(".model").forEach(b=>b.classList.toggle("selected",b===button));
+  $("studioTitle").textContent=currentModel+" Configuration";
+  $("role").value=modelData[currentModel].role;
+  $("objective").value=modelData[currentModel].objective;
+  renderCapabilities();
+  generate();
+ });
+});
+
+document.querySelectorAll(".tab").forEach(button=>{
+ button.addEventListener("click",()=>{
+  currentTab=button.dataset.tab;
+  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b===button));
+  const labels={
+   behavior:["ROLE / IDENTITY","COMMUNICATION STYLE","REASONING DEPTH","PRIMARY OBJECTIVE"],
+   task:["TASK TYPE","WORKING METHOD","TASK DESCRIPTION","EXPECTED RESULT"],
+   context:["BACKGROUND","SOURCE MATERIAL","CONTEXT LIMITS","IMPORTANT INFORMATION"],
+   response:["OUTPUT FORMAT","TONE","DETAIL LEVEL","RESPONSE REQUIREMENTS"]
+  };
+  const placeholders={
+   task:["Research specialist","Step-by-step","Describe the task you want the AI to perform.","What should the final result contain?"],
+   context:["Project context","Paste relevant source material","What information should the model consider?","Important facts, constraints and definitions."],
+   response:["Structured report","Professional","Detailed","Specify formatting, length and quality criteria."]
+  };
+  if(currentTab==="behavior"){
+   $("role").value=modelData[currentModel].role;
+   $("objective").value=modelData[currentModel].objective;
+   $("style").value="Professional and clear";
+  }else{
+   const p=placeholders[currentTab];
+   $("role").value=p[0];
+   $("style").value=p[1];
+   $("objective").value=p[2]+"\n\n"+p[3];
+  }
+  document.querySelectorAll("#formArea label").forEach((label,i)=>label.textContent=labels[currentTab][i]);
+  generate();
+ });
+});
+
+$("depth").addEventListener("input",()=>{
+ $("depthValue").textContent=$("depth").value+" / 5";
+});
+
+function generate(){
+ const depth=Number($("depth").value);
+ const output=
+`MINDCORE / ${currentModel.toUpperCase()}
+CONFIGURATION PROFILE
+MODULE: ${currentTab.toUpperCase()}
+
+ROLE
+${$("role").value}
+
+COMMUNICATION STYLE
+${$("style").value}
+
+REASONING & DETAIL
+Level ${depth}/5 — ${["Very concise","Concise","Balanced","Detailed","Highly detailed"][depth-1]}
+
+OBJECTIVE
+${$("objective").value}
+
+MODEL-SPECIFIC GUIDANCE
+${currentModel==="Claude"
+ ?"Preserve relevant context, structure complex information and clearly distinguish evidence from interpretation."
+ :currentModel==="Gemini"
+ ?"Use available text and visual context where relevant. Organize research and explain uncertainty."
+ :currentModel==="DeepSeek"
+ ?"Decompose technical problems, explain assumptions and include verification steps where appropriate."
+ :"Follow the task requirements, organize the response and verify important claims where possible."}
+
+QUALITY REQUIREMENTS
+- Follow the requested format.
+- Avoid inventing facts or sources.
+- State uncertainty when information is insufficient.
+- Ask for clarification when essential details are missing.
+- Prioritize usefulness and accuracy.
+
+GENERATED WITH MINDCORE`;
+ $("output").textContent=output;
+}
+
+function renderCapabilities(){
+ $("capabilities").innerHTML=modelData[currentModel].capabilities.map((item,i)=>
+ `<div class="feature"><strong>${item}</strong><p>Specialized ${currentModel} configuration module.</p></div>`
+ ).join("");
+}
+
+$("generate").addEventListener("click",generate);
+$("reset").addEventListener("click",()=>{
+ $("role").value=modelData[currentModel].role;
+ $("objective").value=modelData[currentModel].objective;
+ $("depth").value=4;
+ $("depthValue").textContent="4 / 5";
+ $("style").selectedIndex=0;
+ generate();
+});
+$("copy").addEventListener("click",async()=>{
+ try{
+  await navigator.clipboard.writeText($("output").textContent);
+  $("copy").textContent="Copied ✓";
+  setTimeout(()=>$("copy").textContent="Copy text",1500);
+ }catch(e){alert("Select and copy the output manually.");}
+});
+$("download").addEventListener("click",()=>{
+ const blob=new Blob([$("output").textContent],{type:"text/plain"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download="mindcore-configuration.txt";a.click();
+ URL.revokeObjectURL(url);
+});
+generate();
+</script>
+</body>
+</html>
