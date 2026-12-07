@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b12">
+<title>MINDCORE — AI Control Platform</title>
+<style>
+:root{--bg:#090b12;--sidebar:#0d111b;--panel:#111725;--panel2:#171f30;--line:#273149;--text:#f2f5ff;--muted:#8994aa;--blue:#7194ff;--violet:#a58aff;--green:#83d5b0;--shadow:0 18px 55px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -20%,#1a2340 0,transparent 42%),var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.app{display:flex;min-height:100vh}.sidebar{width:252px;background:#0d111bf2;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;flex-shrink:0;position:sticky;top:0;height:100vh;z-index:5}
+.brand{padding:0 9px}.logo{font-size:23px;font-weight:850;letter-spacing:2px}.logo span{color:var(--blue)}.sublogo{font-size:9px;color:var(--muted);letter-spacing:3px;margin-top:5px}
+.navtitle{font-size:9px;color:#64718a;letter-spacing:1.8px;margin:32px 10px 10px}.nav{border:1px solid transparent;background:transparent;color:#aab4c9;width:100%;padding:11px 12px;border-radius:10px;text-align:left;margin:2px 0;font-size:12px;display:flex;align-items:center;gap:11px;transition:.18s}.nav .ico{width:17px;text-align:center;font-size:15px}.nav:hover{background:#171e2c;color:white}.nav.active{background:#1a2438;color:white;border-color:#293959;box-shadow:inset 2px 0 var(--blue)}
+.sidebottom{margin-top:auto;border:1px solid var(--line);border-radius:13px;padding:13px;background:#111725}.sidebottom small{color:var(--muted);font-size:10px}.sidebottom p{font-size:12px;margin:8px 0 4px}
+.main{flex:1;min-width:0;padding:30px clamp(18px,3vw,44px);max-width:1600px;margin:0 auto;width:100%}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:29px}.eyebrow{color:var(--blue);font-size:9px;letter-spacing:2.1px;font-weight:800}.top h1{font-size:clamp(26px,3.5vw,38px);margin:7px 0 5px;letter-spacing:-1.2px}.subtitle{color:var(--muted);font-size:12px}.status{font-size:10px;border:1px solid var(--line);padding:9px 12px;border-radius:30px;color:var(--green);white-space:nowrap}.section-title{font-size:11px;letter-spacing:.7px;margin:25px 0 12px;color:#cbd4e8;font-weight:750}.models{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.model{min-width:0;text-align:left;background:linear-gradient(145deg,#141b2a,#101521);border:1px solid var(--line);padding:15px;border-radius:14px;color:var(--text);transition:.2s}.model:hover{border-color:#586b9a;transform:translateY(-2px)}.model.selected{border-color:var(--blue);background:linear-gradient(145deg,#1b2948,#141c30);box-shadow:0 0 25px #527cff18}.model-icon{font-size:20px;margin-bottom:11px}.model strong{display:block;font-size:13px}.model small{display:block;color:var(--muted);font-size:10px;margin-top:5px;line-height:1.4}
+.workspace{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.85fr);gap:15px;margin-top:15px;align-items:start}.panel{background:linear-gradient(145deg,#131a29f5,#101521f5);border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:var(--shadow);min-width:0}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px}.panelhead strong{font-size:13px}.tag{font-size:9px;color:#b9c9ff;background:#202d4d;padding:6px 9px;border-radius:20px;white-space:nowrap}.tabs{display:flex;gap:5px;overflow:auto;padding-bottom:10px;border-bottom:1px solid var(--line)}.tab{white-space:nowrap;border:0;background:transparent;color:var(--muted);padding:8px 10px;border-radius:8px;font-size:10px}.tab.active{background:#202b43;color:white}.field{margin-top:15px}.field label{font-size:9px;color:#b4bfd2;display:block;margin-bottom:7px;letter-spacing:.4px;font-weight:700}.field input,.field textarea,.field select,.search{width:100%;background:#0c111b;color:white;border:1px solid var(--line);border-radius:9px;padding:11px;outline:none;font-size:12px}.field textarea{resize:vertical;min-height:90px;line-height:1.55}.field input:focus,.field textarea:focus,.field select:focus,.search:focus{border-color:var(--blue)}.field select{cursor:pointer}.range{width:100%;accent-color:var(--blue)}.rangeinfo{display:flex;justify-content:space-between;color:var(--muted);font-size:9px;margin-top:6px}.primary{background:linear-gradient(110deg,#648aff,#9475f3);border:0;color:white;padding:11px 15px;border-radius:9px;font-weight:750;font-size:11px}.secondary{background:#1b2435;border:1px solid var(--line);color:#dce4f7;padding:10px 13px;border-radius:9px;font-size:10px}.danger{color:#ff9d9d}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.output{min-height:220px;max-height:520px;overflow:auto;white-space:pre-wrap;line-height:1.65;font-size:11px;color:#cbd5eb;background:#0b1019;border:1px solid var(--line);padding:13px;border-radius:10px;overflow-wrap:anywhere}.hint{font-size:9px;color:var(--muted);line-height:1.6;margin-top:11px}.feature{padding:12px 0;border-bottom:1px solid var(--line)}.feature:last-child{border:0}.feature strong{font-size:11px}.feature p{font-size:10px;color:var(--muted);line-height:1.5;margin:5px 0 0}.page{display:none;animation:appear .22s ease}.page.active{display:block}@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}.page-intro{margin-bottom:20px}.page-intro h2{font-size:23px;margin:5px 0}.page-intro p{font-size:11px;color:var(--muted);margin:0;line-height:1.6}.toolgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.toolcard{background:#121a29;border:1px solid var(--line);border-radius:13px;padding:14px;display:flex;flex-direction:column;min-height:158px}.toolcard .toolico{font-size:19px}.toolcard h3{font-size:12px;margin:11px 0 6px}.toolcard p{font-size:10px;color:var(--muted);line-height:1.5;margin:0 0 13px;flex:1}.toolcard button{align-self:flex-start}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:14px 0}.toolbar .search{flex:1;min-width:180px}.list{display:grid;gap:9px}.listitem{background:#121a29;border:1px solid var(--line);border-radius:11px;padding:13px;display:flex;align-items:center;justify-content:space-between;gap:12px}.listitem strong{font-size:11px}.listitem p{font-size:10px;color:var(--muted);margin:4px 0 0}.empty{padding:35px 15px;text-align:center;color:var(--muted);font-size:11px;border:1px dashed var(--line);border-radius:12px}.workflowsteps{display:grid;gap:9px}.step{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;background:#121a29;border:1px solid var(--line);border-radius:10px;padding:11px}.stepnum{width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:#202d4d;color:#b9c9ff;font-size:10px}.step input{min-width:0;background:#0c111b;border:1px solid var(--line);border-radius:7px;color:white;padding:9px;font-size:11px}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#121a29;border:1px solid var(--line);padding:14px;border-radius:11px}.stat strong{display:block;font-size:19px}.stat span{font-size:9px;color:var(--muted)}.modalback{position:fixed;inset:0;background:#03050bc9;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modalback.show{display:flex}.modal{width:min(540px,100%);background:#121a29;border:1px solid #34415e;border-radius:16px;padding:20px;box-shadow:0 30px 100px #0009}.modal h3{margin:0 0 8px;font-size:16px}.modal p{font-size:11px;color:var(--muted);line-height:1.6}.close{float:right;background:transparent;border:0;color:var(--muted);font-size:20px}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#202b43;border:1px solid #42557e;padding:10px 15px;border-radius:10px;font-size:11px;transition:.2s;z-index:30}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1050px){.workspace{grid-template-columns:1fr}.toolgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.sidebar{width:215px}.main{padding:24px 18px}.models{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.app{display:block}.sidebar{width:100%;height:auto;position:relative;padding:13px 14px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0 4px}.logo{font-size:19px}.sublogo{font-size:8px}.navtitle,.sidebottom{display:none}.navwrap{display:flex;overflow:auto;gap:5px;margin-top:13px}.nav{width:auto;flex-shrink:0;margin:0;padding:9px 10px;font-size:10px}.nav .ico{display:none}.main{padding:21px 13px}.top{margin-bottom:22px}.status{font-size:9px}.models{gap:8px}.model{padding:12px}.panel{padding:14px}.toolgrid{grid-template-columns:1fr}.statgrid{gap:6px}.stat{padding:10px}.stat strong{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">MIND<span>CORE</span></div><div class="sublogo">AI CONTROL PLATFORM</div></div>
+  <div class="navwrap">
+    <div style="width:100%">
+      <div class="navtitle">WORKSPACE</div>
+      <button class="nav active" data-page="studio"><span class="ico">◈</span>Model Studio</button>
+      <button class="nav" data-page="proofloop"><span class="ico">◎</span>ProofLoop</button>
+      <button class="nav" data-page="library"><span class="ico">⌘</span>Prompt Library</button>
+      <button class="nav" data-page="workflows"><span class="ico">◉</span>My Workflows</button>
+      <button class="nav" data-page="profiles"><span class="ico">▤</span>Saved Profiles</button>
+      <div class="navtitle">PLATFORM</div>
+      <button class="nav" data-page="explorer"><span class="ico">◇</span>Model Explorer</button>
+      <button class="nav" data-page="settings"><span class="ico">⚙</span>Settings</button>
+    </div>
+  </div>
+  <div class="sidebottom"><small>YOUR WORKSPACE</small><p>Personal edition</p><small>Prototype v0.2 · Local storage</small></div>
+</aside>
+
+<main class="main">
+  <header class="top"><div><div class="eyebrow">INTELLIGENCE WORKSPACE</div><h1 id="pageTitle">Model Studio</h1><div class="subtitle" id="pageSubtitle">Build specialized configurations for every AI model.</div></div><div class="status">● Local workspace</div></header>
+
+  <section class="page active" id="page-studio">
+    <div class="section-title">01 / SELECT YOUR MODEL</div>
+    <div class="models" id="models">
+      <button class="model selected" data-model="ChatGPT"><div class="model-icon">✳</div><strong>ChatGPT</strong><small>OpenAI · General intelligence</small></button>
+      <button class="model" data-model="Claude"><div class="model-icon">◈</div><strong>Claude</strong><small>Anthropic · Analysis & writing</small></button>
+      <button class="model" data-model="Gemini"><div class="model-icon">✦</div><strong>Gemini</strong><small>Google · Multimodal tasks</small></button>
+      <button class="model" data-model="DeepSeek"><div class="model-icon">⌘</div><strong>DeepSeek</strong><small>Reasoning & development</small></button>
+    </div>
+    <div class="section-title">02 / MODEL-SPECIFIC TOOLKIT</div>
+    <div class="toolgrid" id="toolkit"></div>
+    <div class="section-title">03 / CONFIGURATION WORKSPACE</div>
+    <div class="workspace">
+      <section class="panel">
+        <div class="panelhead"><strong id="studioTitle">ChatGPT · Configuration</strong><span class="tag">MODEL PROFILE</span></div>
+        <div class="tabs">
+          <button class="tab active" data-tab="behavior">Behavior</button><button class="tab" data-tab="task">Task</button><button class="tab" data-tab="context">Context</button><button class="tab" data-tab="response">Response</button>
+        </div>
+        <div id="formArea">
+          <div class="field"><label>ROLE / IDENTITY</label><input id="role" value="Expert assistant and strategic problem solver"></div>
+          <div class="field"><label>COMMUNICATION STYLE</label><select id="style"><option>Professional and clear</option><option>Friendly and conversational</option><option>Academic and precise</option><option>Creative and expressive</option><option>Concise and direct</option></select></div>
+          <div class="field"><label>DETAIL LEVEL</label><input class="range" id="depth" type="range" min="1" max="5" value="4"><div class="rangeinfo"><span>Concise</span><span id="depthValue">4 / 5</span><span>Detailed</span></div></div>
+          <div class="field"><label>PRIMARY OBJECTIVE</label><textarea id="objective">Provide accurate, useful answers. Identify assumptions, explain complex topics clearly and suggest practical next steps.</textarea></div>
+        </div>
+        <div class="actions"><button class="primary" id="generate">✦ Generate configuration</button><button class="secondary" id="reset">Reset</button><button class="secondary" id="saveProfile">Save profile</button></div>
+      </section>
+      <section class="panel">
+        <div class="panelhead"><strong>Configuration Output</strong><span class="tag">LIVE PREVIEW</span></div>
+        <div class="output" id="output">Your model-specific configuration will appear here.</div>
+        <div class="actions"><button class="secondary" id="copy">Copy text</button><button class="secondary" id="download">Export .txt</button></div>
+        <div class="hint">MINDCORE generates tailored instructions. Apply them in the selected AI service. It does not alter hidden model parameters or connect to model APIs in this version.</div>
+      </section>
+    </div>
+  </section>
+
+  <section class="page" id="page-proofloop">
+    <div class="page-intro"><div class="eyebrow">MINDCORE SIGNATURE ENGINE</div><h2>PROOFLOOP</h2><p>Test AI instructions against real tasks. Compare model outputs, score them against your team's standards and keep a record of what performs best.</p></div>
+    <div class="statgrid"><div class="stat"><strong id="proofRuns">0</strong><span>TEST RUNS SAVED</span></div><div class="stat"><strong id="proofBest">—</strong><span>BEST QUALITY SCORE</span></div><div class="stat"><strong id="proofTests">1</strong><span>ACTIVE TEST SCENARIO</span></div></div>
+    <div class="workspace">
+      <section class="panel">
+        <div class="panelhead"><strong>01 / Define your benchmark</strong><span class="tag">TEST SCENARIO</span></div>
+        <div class="field"><label>BENCHMARK NAME</label><input id="proofName" value="Product launch ad copy"></div>
+        <div class="field"><label>BUSINESS TASK</label><textarea id="proofTask">Write three short social media ads for a premium reusable water bottle aimed at busy professionals. The tone should be confident, modern and not exaggerated.</textarea></div>
+        <div class="field"><label>SUCCESS CRITERIA</label><textarea id="proofCriteria">Accurate product claims; clear benefit; audience relevance; distinctive brand voice; concise copy; no unsupported promises.</textarea></div>
+        <div class="hint">Use the same task and criteria every time you compare a new prompt or model. This makes the comparison more consistent.</div>
+      </section>
+      <section class="panel">
+        <div class="panelhead"><strong>02 / Compare model outputs</strong><span class="tag">A / B TEST</span></div>
+        <div class="field"><label>VERSION A — MODEL / PROMPT VERSION</label><input id="proofLabelA" value="ChatGPT · Prompt v1"></div>
+        <div class="field"><label>PASTE RESPONSE A</label><textarea id="proofResponseA" placeholder="Paste the first model's answer here..."></textarea></div>
+        <div class="field"><label>VERSION B — MODEL / PROMPT VERSION</label><input id="proofLabelB" value="Claude · Prompt v1"></div>
+        <div class="field"><label>PASTE RESPONSE B</label><textarea id="proofResponseB" placeholder="Paste the second model's answer here..."></textarea></div>
+        <div class="hint">MINDCORE does not call AI models in this prototype. You run the same task in each service and paste the answers here.</div>
+      </section>
+    </div>
+    <section class="panel" style="margin-top:15px">
+      <div class="panelhead"><strong>03 / Human quality assessment</strong><span class="tag">WEIGHTED RUBRIC</span></div>
+      <p class="hint">Score each response from 1 (poor) to 5 (excellent). The score is based on your team's ratings, not an undisclosed AI judgement.</p>
+      <div class="workspace">
+        <div><h3 style="font-size:12px">Version A</h3><div id="ratingsA"></div><div class="stat" style="margin-top:12px"><strong id="scoreA">0 / 100</strong><span>QUALITY SCORE</span></div></div>
+        <div><h3 style="font-size:12px">Version B</h3><div id="ratingsB"></div><div class="stat" style="margin-top:12px"><strong id="scoreB">0 / 100</strong><span>QUALITY SCORE</span></div></div>
+      </div>
+      <div class="actions"><button class="primary" id="scoreProof">Calculate comparison</button><button class="secondary" id="saveProof">Save test run</button><button class="secondary" id="clearProof">Clear responses</button></div>
+      <div class="output" id="proofVerdict">Add both responses, rate them against the rubric and calculate a comparison.</div>
+    </section>
+    <div class="section-title">TEST HISTORY</div><div class="list" id="proofHistory"></div>
+  </section>
+
+  <section class="page" id="page-library">
+    <div class="page-intro"><h2>Prompt Library</h2><p>A personal collection of reusable prompt blueprints. Save generated configurations here or start from a template.</p></div>
+    <div class="toolbar"><input class="search" id="librarySearch" placeholder="Search templates..."><select id="libraryCategory" class="search" style="max-width:170px"><option value="all">All categories</option><option>Business</option><option>Writing</option><option>Research</option><option>Development</option><option>Learning</option></select></div>
+    <div class="toolgrid" id="libraryGrid"></div>
+  </section>
+
+  <section class="page" id="page-workflows">
+    <div class="page-intro"><h2>Workflow Builder</h2><p>Design repeatable multi-step instructions. Arrange the steps, describe each action and export the complete workflow as a single prompt.</p></div>
+    <div class="panel"><div class="panelhead"><strong>New workflow</strong><span class="tag">SEQUENTIAL TASK DESIGN</span></div>
+      <div class="field"><label>WORKFLOW NAME</label><input id="workflowName" value="Research and decision workflow"></div>
+      <div class="field"><label>DESCRIPTION</label><textarea id="workflowDescription">A structured process for researching a question and producing a practical recommendation.</textarea></div>
+      <div class="section-title">STEPS</div><div class="workflowsteps" id="workflowSteps"></div>
+      <div class="actions"><button class="secondary" id="addStep">＋ Add step</button><button class="primary" id="buildWorkflow">Generate workflow prompt</button><button class="secondary" id="saveWorkflow">Save workflow</button></div>
+      <div class="field"><label>GENERATED WORKFLOW</label><div class="output" id="workflowOutput">Your workflow prompt will appear here.</div></div>
+      <div class="actions"><button class="secondary" id="copyWorkflow">Copy workflow</button></div>
+    </div>
+    <div class="section-title">SAVED WORKFLOWS</div><div class="list" id="workflowList"></div>
+  </section>
+
+  <section class="page" id="page-profiles">
+    <div class="page-intro"><h2>Saved Profiles</h2><p>Your locally stored model configurations. Profiles remain in this browser on this device.</p></div>
+    <div class="statgrid"><div class="stat"><strong id="profileCount">0</strong><span>SAVED PROFILES</span></div><div class="stat"><strong id="workflowCount">0</strong><span>WORKFLOWS</span></div><div class="stat"><strong>4</strong><span>MODEL MODULES</span></div></div>
+    <div class="section-title">YOUR CONFIGURATIONS</div><div class="list" id="profileList"></div>
+  </section>
+
+  <section class="page" id="page-explorer">
+    <div class="page-intro"><h2>Model Explorer</h2><p>Compare supported model families and choose the right starting point for your task. Descriptions are high-level guidance, not live benchmark results.</p></div>
+    <div class="toolgrid" id="explorerGrid"></div>
+  </section>
+
+  <section class="page" id="page-settings">
+    <div class="page-intro"><h2>Settings</h2><p>Manage your local workspace and export or clear its stored data.</p></div>
+    <div class="panel"><div class="panelhead"><strong>Workspace preferences</strong><span class="tag">LOCAL</span></div>
+      <div class="feature"><strong>Storage mode</strong><p>Local browser storage. No account or cloud synchronization is configured in this prototype.</p></div>
+      <div class="feature"><strong>Privacy</strong><p>Your saved profiles and workflows are stored in this browser using localStorage. Avoid saving confidential or sensitive information on shared devices.</p></div>
+      <div class="actions"><button class="primary" id="exportData">Export workspace data</button><button class="secondary danger" id="clearData">Clear all local data</button></div>
+    </div>
+  </section>
+  <p class="hint" style="margin-top:25px">MINDCORE · Independent AI configuration workspace · Prototype 0.2</p>
+</main>
+</div>
+
+<div class="modalback" id="modal"><div class="modal"><button class="close" id="closeModal">×</button><div class="eyebrow">TOOL MODULE</div><h3 id="modalTitle">Tool</h3><p id="modalDescription"></p><div class="field"><label>YOUR TASK OR INPUT</label><textarea id="toolInput" placeholder="Describe what you want the model to do..."></textarea></div><div class="actions"><button class="primary" id="useTool">Build instruction</button></div><div class="field"><label>GENERATED INSTRUCTION</label><div class="output" id="toolOutput">Your tailored instruction will appear here.</div></div><div class="actions"><button class="secondary" id="copyTool">Copy instruction</button><button class="secondary" id="sendToStudio">Use in Model Studio</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const MODEL_DATA={
+ ChatGPT:{role:"Expert assistant and strategic problem solver",objective:"Provide accurate, useful answers. Identify assumptions, explain complex topics clearly and suggest practical next steps.",description:"Versatile assistant for writing, analysis, ideation and structured problem solving.",strengths:["General-purpose assistance","Structured outputs","Tool-assisted workflows"],tools:[["Instruction Architect","Turn a rough request into a precise, structured instruction.","Define the role, objective, context, constraints, process and expected output."],["Role Designer","Create a role specification for a specialist assistant.","Define expertise, responsibilities, boundaries, communication style and success criteria."],["Response Tuner","Specify exactly how an answer should be formatted.","Set output structure, tone, length, examples, formatting and quality checks."],["Task Decomposer","Break a complex goal into manageable work packages.","Create ordered steps, dependencies, checkpoints and a definition of done."],["Critical Reviewer","Ask for a rigorous review of a draft or decision.","Evaluate assumptions, evidence, weaknesses, alternatives and actionable improvements."],["Decision Matrix","Compare options against explicit criteria.","Build a weighted comparison, explain trade-offs and identify missing information."]]},
+ Claude:{role:"Analytical researcher and thoughtful writing partner",objective:"Analyze information carefully, preserve important context, distinguish facts from assumptions and produce well-structured work.",description:"Useful for long-form analysis, careful writing, document work and complex context.",strengths:["Long-form reasoning and writing","Document-oriented workflows","Careful synthesis"],tools:[["Context Architect","Organize a large brief into a clear context package.","Separate background, facts, constraints, definitions, priorities and open questions."],["Document Analyst","Analyze a document without losing its structure.","Extract the thesis, key claims, evidence, risks, gaps and section-by-section findings."],["Writing Director","Set a consistent editorial direction for a piece of writing.","Define audience, purpose, voice, structure, style rules and revision criteria."],["Argument Auditor","Inspect an argument for gaps and unsupported claims.","Map claims to evidence, identify assumptions and propose stronger reasoning."],["Long-Form Synthesizer","Combine multiple source notes into a coherent synthesis.","Preserve attribution, resolve repetition and explicitly flag conflicting information."],["Project Brief Builder","Turn scattered notes into a durable project brief.","Create objectives, scope, stakeholders, deliverables, constraints and milestones."]]},
+ Gemini:{role:"Multimodal research and creative assistant",objective:"Combine available text and visual context where relevant. Organize research and explain uncertainty.",description:"A useful starting point for multimodal tasks, exploration and research-oriented workflows.",strengths:["Multimodal task planning","Research and exploration","Creative ideation"],tools:[["Multimodal Planner","Design a task using text, images or other available media.","Specify each input, what to inspect, relationships to identify and desired output."],["Research Architect","Create a structured research plan.","Define research questions, source types, verification steps and synthesis format."],["Visual Brief Builder","Turn a visual reference into a clear creative brief.","Describe composition, subject, style, palette, constraints and intended use."],["Idea Expander","Explore a topic from multiple creative directions.","Generate distinct concepts, compare novelty and develop the strongest direction."],["Source Cross-Checker","Create a plan for checking claims across sources.","List claims, required corroboration, source quality checks and unresolved uncertainty."],["Presentation Planner","Transform a topic into a presentation structure.","Define audience, narrative arc, slide sequence, visual direction and speaker notes."]]},
+ DeepSeek:{role:"Technical analyst and software engineering assistant",objective:"Break complex technical problems into verifiable steps. Explain assumptions, edge cases and testing requirements.",description:"A useful starting point for technical planning, code review and logical problem decomposition.",strengths:["Technical problem decomposition","Code review planning","Logic and verification"],tools:[["Logic Builder","Formalize a problem and its constraints.","Define inputs, outputs, assumptions, rules, edge cases and a stepwise solution."],["Code Reviewer","Review code against explicit engineering criteria.","Inspect correctness, security, maintainability, performance and test coverage."],["Debugging Planner","Create a systematic debugging plan.","Reproduce the issue, isolate variables, inspect likely causes and verify a fix."],["Architecture Designer","Draft a technical architecture for a defined project.","Describe components, responsibilities, data flow, interfaces and failure handling."],["Test Case Generator","Design test cases from requirements.","Cover normal, boundary, invalid and adversarial inputs with expected outcomes."],["Algorithm Explainer","Explain an algorithm at the right level of detail.","Describe intuition, steps, complexity, limitations and an illustrative example."]]}
+};
+const $=id=>document.getElementById(id);
+const store={read(k){try{return JSON.parse(localStorage.getItem("mindcore_"+k)||"[]")}catch(e){return[]}},write(k,v){localStorage.setItem("mindcore_"+k,JSON.stringify(v))}};
+let currentModel="ChatGPT",currentTab="behavior",activeTool=null,latestOutput="";
+const tabData={
+ behavior:{labels:["ROLE / IDENTITY","COMMUNICATION STYLE","DETAIL LEVEL","PRIMARY OBJECTIVE"],role:"Expert assistant and strategic problem solver",style:"Professional and clear",objective:"Provide accurate, useful answers. Identify assumptions, explain complex topics clearly and suggest practical next steps."},
+ task:{labels:["TASK TYPE","WORKING METHOD","DETAIL LEVEL","TASK DESCRIPTION"],role:"Research and analysis",style:"Step-by-step and structured",objective:"Describe the task, the desired outcome and any requirements the model must satisfy."},
+ context:{labels:["PROJECT / BACKGROUND","SOURCE MATERIAL","DETAIL LEVEL","CONTEXT AND CONSTRAINTS"],role:"Context-aware project assistant",style:"Precise and context-sensitive",objective:"Provide relevant background, source material, definitions, constraints and important facts. Distinguish supplied facts from assumptions."},
+ response:{labels:["OUTPUT FORMAT","TONE","DETAIL LEVEL","RESPONSE REQUIREMENTS"],role:"Structured report",style:"Professional and clear",objective:"Specify the required structure, length, tone, formatting, examples and quality criteria for the final response."}
+};
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1900)}
+function setPage(name){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+name));document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.page===name));const titles={studio:["Model Studio","Build specialized configurations for every AI model."],proofloop:["ProofLoop","Test, compare and improve AI output quality."],library:["Prompt Library","Reusable prompt blueprints for your everyday work."],workflows:["My Workflows","Design repeatable multi-step AI workflows."],profiles:["Saved Profiles","Your saved model configurations."],explorer:["Model Explorer","Explore model families and their strengths."],settings:["Settings","Manage your local workspace."]};$("pageTitle").textContent=titles[name][0];$("pageSubtitle").textContent=titles[name][1];if(name==="proofloop")renderProofHistory();if(name==="library")renderLibrary();if(name==="profiles")renderProfiles();if(name==="workflows")renderWorkflows();if(name==="explorer")renderExplorer()}
+document.querySelectorAll(".nav[data-page]").forEach(b=>b.addEventListener("click",()=>setPage(b.dataset.page)));
+function selectModel(name){currentModel=name;document.querySelectorAll(".model").forEach(b=>b.classList.toggle("selected",b.dataset.model===name));$("studioTitle").textContent=name+" · Configuration";$("role").value=MODEL_DATA[name].role;$("objective").value=MODEL_DATA[name].objective;renderTools();generate()}
+document.querySelectorAll(".model").forEach(b=>b.addEventListener("click",()=>selectModel(b.dataset.model)));
+function renderTools(){const tools=MODEL_DATA[currentModel].tools;$("toolkit").innerHTML=tools.map((t,i)=>`<article class="toolcard"><div class="toolico">${["✧","◈","⌘","◎","◇","✦"][i]}</div><h3>${t[0]}</h3><p>${t[1]}</p><button class="secondary" data-tool="${i}">Open module ↗</button></article>`).join("");$("toolkit").querySelectorAll("[data-tool]").forEach(b=>b.addEventListener("click",()=>openTool(Number(b.dataset.tool))))}
+function renderCapabilities(){const d=MODEL_DATA[currentModel];$("capabilities")?.remove()}
+function openTool(i){activeTool=MODEL_DATA[currentModel].tools[i];$("modalTitle").textContent=activeTool[0];$("modalDescription").textContent=activeTool[1]+" "+activeTool[2];$("toolInput").value="";$("toolOutput").textContent="Your tailored instruction will appear here."; $("modal").classList.add("show")}
+function buildTool(){if(!activeTool)return;const task=$("toolInput").value.trim();if(!task){toast("Add a task description first.");return}const result=`MINDCORE ${currentModel.toUpperCase()} / ${activeTool[0].toUpperCase()}\n\nROLE\nAct as a capable specialist relevant to the task.\n\nOBJECTIVE\n${activeTool[1]}\n\nUSER TASK\n${task}\n\nMETHOD\n${activeTool[2]}\n1. Clarify the intended outcome and relevant constraints.\n2. Work through the task in a structured, transparent way.\n3. Check the result for gaps, unsupported assumptions and inconsistencies.\n4. Present the result in a practical format.\n\nQUALITY RULES\n- Do not invent facts, data or sources.\n- State uncertainty and missing information clearly.\n- Respect the requested scope and format.\n- Ask a focused question if an essential detail is missing.\n\nOUTPUT\nProvide the completed work, followed by important caveats or next steps where useful.`;$("toolOutput").textContent=result}
+$("useTool").addEventListener("click",buildTool);
+$("copyTool").addEventListener("click",()=>copyText($("toolOutput").textContent));
+$("sendToStudio").addEventListener("click",()=>{$("objective").value=$("toolOutput").textContent; $("modal").classList.remove("show");setPage("studio");generate();toast("Instruction added to Model Studio")});
+$("closeModal").addEventListener("click",()=>$("modal").classList.remove("show"));
+$("modal").addEventListener("click",e=>{if(e.target===$("modal"))$("modal").classList.remove("show")});
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{currentTab=b.dataset.tab;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));const d=tabData[currentTab];const labels=document.querySelectorAll("#formArea label");labels.forEach((l,i)=>l.textContent=d.labels[i]);$("role").value=d.role;$("objective").value=d.objective;$("style").value=d.style;generate()}));
+$("depth").addEventListener("input",()=>{$("depthValue").textContent=$("depth").value+" / 5";generate()});
+function generate(){const d=Number($("depth").value);const guidance={ChatGPT:"Use clear instructions, explicit deliverables and structured output requirements. Where tools are available, specify when they should be used.",Claude:"Preserve relevant context, organize complex material carefully and distinguish evidence, interpretation and uncertainty.",Gemini:"Use available text and media inputs appropriately. Specify what should be inspected and how observations should be verified.",DeepSeek:"Define assumptions, constraints, edge cases and verification criteria. For technical tasks, request testable reasoning and examples."};latestOutput=`MINDCORE / ${currentModel.toUpperCase()}\nCONFIGURATION PROFILE\nMODULE: ${currentTab.toUpperCase()}\n\nROLE / IDENTITY\n${$("role").value}\n\nCOMMUNICATION STYLE\n${$("style").value}\n\nDETAIL LEVEL\n${d}/5 — ${["Very concise","Concise","Balanced","Detailed","Highly detailed"][d-1]}\n\nOBJECTIVE\n${$("objective").value}\n\nMODEL-SPECIFIC GUIDANCE\n${guidance[currentModel]}\n\nQUALITY REQUIREMENTS\n- Follow the requested format and scope.\n- Do not invent facts or sources.\n- State uncertainty when information is insufficient.\n- Ask for clarification when essential details are missing.\n- Prioritize accuracy and practical usefulness.\n\nGENERATED WITH MINDCORE`;if($("output"))$("output").textContent=latestOutput}
+$("generate").addEventListener("click",()=>{generate();toast("Configuration generated")});
+$("reset").addEventListener("click",()=>{const d=tabData[currentTab];$("role").value=d.role;$("objective").value=d.objective;$("style").value=d.style;$("depth").value=4;$("depthValue").textContent="4 / 5";generate();toast("Settings reset")});
+async function copyText(text){try{await navigator.clipboard.writeText(text);toast("Copied to clipboard")}catch(e){toast("Clipboard unavailable — select and copy the text")}}
+$("copy").addEventListener("click",()=>copyText($("output").textContent));
+$("download").addEventListener("click",()=>downloadText("mindcore-"+currentModel.toLowerCase()+"-configuration.txt",$("output").textContent));
+function downloadText(name,text){const blob=new Blob([text],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+$("saveProfile").addEventListener("click",()=>{generate();const name=prompt("Name this profile:",currentModel+" "+currentTab+" profile");if(!name)return;const arr=store.read("profiles");arr.unshift({id:Date.now(),name,model:currentModel,tab:currentTab,role:$("role").value,style:$("style").value,depth:$("depth").value,objective:$("objective").value,output:latestOutput,date:new Date().toLocaleDateString()});store.write("profiles",arr);toast("Profile saved locally")});
+const templates=[
+["Business proposal","Business","Create a clear business proposal with problem, solution, scope, timeline, risks and measurable outcomes."],
+["Market research brief","Research","Research a defined market. Separate verified facts from estimates, compare competitors and identify unanswered questions."],
+["Editorial article","Writing","Create an original article for a defined audience with a clear thesis, logical structure and consistent editorial voice."],
+["Code review checklist","Development","Review supplied code for correctness, security, maintainability, performance and test coverage. Cite exact locations."],
+["Learning plan","Learning","Build a learning plan with prerequisites, weekly milestones, practice tasks and ways to assess progress."],
+["Decision analysis","Business","Compare options against explicit criteria, explain trade-offs and recommend a decision only when evidence supports it."]
+];
+function renderLibrary(){const q=($("librarySearch").value||"").toLowerCase(),cat=$("libraryCategory").value;const custom=store.read("profiles").map(p=>[p.name,"Saved profile",p.output]);const all=[...templates,...custom];const filtered=all.filter(x=>(cat==="all"||x[1]===cat)&&x.join(" ").toLowerCase().includes(q));$("libraryGrid").innerHTML=filtered.length?filtered.map((x,i)=>`<article class="toolcard"><div class="tag" style="align-self:flex-start">${x[1]}</div><h3>${escapeHtml(x[0])}</h3><p>${escapeHtml(x[2].slice(0,170))}</p><button class="secondary" data-template="${i}">Use template ↗</button></article>`).join(""):`<div class="empty">No matching templates yet.</div>`;$("libraryGrid").querySelectorAll("[data-template]").forEach((b)=>b.addEventListener("click",()=>{const x=filtered[Number(b.dataset.template)];selectModel(currentModel);currentTab="task";document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.tab==="task"));const d=tabData.task;document.querySelectorAll("#formArea label").forEach((l,i)=>l.textContent=d.labels[i]);$("role").value="Specialist for "+x[0];$("objective").value=x[2];$("style").value="Professional and clear";generate();setPage("studio");toast("Template loaded into Model Studio")}))}
+$("librarySearch").addEventListener("input",renderLibrary);$("libraryCategory").addEventListener("change",renderLibrary);
+let steps=["Define the objective and success criteria","Gather and organize relevant information","Analyze findings and compare alternatives","Produce the final result and verify it"];
+function renderSteps(){$("workflowSteps").innerHTML=steps.map((s,i)=>`<div class="step"><div class="stepnum">${i+1}</div><input aria-label="Workflow step ${i+1}" data-step="${i}" value="${escapeAttr(s)}"><button class="secondary danger" data-remove="${i}" aria-label="Remove step">×</button></div>`).join("");$("workflowSteps").querySelectorAll("[data-step]").forEach(x=>x.addEventListener("input",()=>steps[Number(x.dataset.step)]=x.value));$("workflowSteps").querySelectorAll("[data-remove]").forEach(x=>x.addEventListener("click",()=>{steps.splice(Number(x.dataset.remove),1);renderSteps()}))}
+function workflowPrompt(){const name=$("workflowName").value.trim()||"Untitled workflow";return `MINDCORE WORKFLOW: ${name.toUpperCase()}\n\nPURPOSE\n${$("workflowDescription").value}\n\nEXECUTION STEPS\n${steps.map((s,i)=>`${i+1}. ${s}`).join("\n")}\n\nWORKFLOW RULES\n- Complete the steps in order unless a dependency requires otherwise.\n- State assumptions and missing information.\n- Do not fabricate facts, results or sources.\n- Check each stage before proceeding.\n- End with a concise summary of deliverables, unresolved issues and recommended next actions.`}
+$("addStep").addEventListener("click",()=>{steps.push("Describe the next workflow step");renderSteps()});
+$("buildWorkflow").addEventListener("click",()=>{$("workflowOutput").textContent=workflowPrompt();toast("Workflow prompt generated")});
+$("copyWorkflow").addEventListener("click",()=>copyText($("workflowOutput").textContent));
+$("saveWorkflow").addEventListener("click",()=>{const arr=store.read("workflows");arr.unshift({id:Date.now(),name:$("workflowName").value,description:$("workflowDescription").value,steps:[...steps],date:new Date().toLocaleDateString()});store.write("workflows",arr);renderWorkflows();toast("Workflow saved locally")});
+function renderWorkflows(){const arr=store.read("workflows");$("workflowCount").textContent=arr.length;$("workflowList").innerHTML=arr.length?arr.map(w=>`<div class="listitem"><div><strong>${escapeHtml(w.name)}</strong><p>${w.steps.length} steps · ${escapeHtml(w.date)}</p></div><button class="secondary" data-load-workflow="${w.id}">Load</button></div>`).join(""):`<div class="empty">No saved workflows yet. Create one above.</div>`;$("workflowList").querySelectorAll("[data-load-workflow]").forEach(b=>b.addEventListener("click",()=>{const w=arr.find(x=>x.id===Number(b.dataset.loadWorkflow));if(!w)return;$("workflowName").value=w.name;$("workflowDescription").value=w.description;steps=[...w.steps];renderSteps();$("workflowOutput").textContent=workflowPrompt();toast("Workflow loaded")}))}
+function renderProfiles(){const arr=store.read("profiles");$("profileCount").textContent=arr.length;$("profileList").innerHTML=arr.length?arr.map(p=>`<div class="listitem"><div><strong>${escapeHtml(p.name)}</strong><p>${escapeHtml(p.model)} · ${escapeHtml(p.tab)} · ${escapeHtml(p.date)}</p></div><div class="actions" style="margin:0"><button class="secondary" data-open-profile="${p.id}">Open</button><button class="secondary danger" data-delete-profile="${p.id}">Delete</button></div></div>`).join(""):`<div class="empty">No profiles saved yet. Generate a configuration and select “Save profile”.</div>`;$("profileList").querySelectorAll("[data-open-profile]").forEach(b=>b.addEventListener("click",()=>{const p=arr.find(x=>x.id===Number(b.dataset.openProfile));if(!p)return;selectModel(p.model);currentTab=p.tab;document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.tab===p.tab));const d=tabData[p.tab];document.querySelectorAll("#formArea label").forEach((l,i)=>l.textContent=d.labels[i]);$("role").value=p.role;$("style").value=p.style;$("depth").value=p.depth;$("depthValue").textContent=p.depth+" / 5";$("objective").value=p.objective;generate();setPage("studio")}));$("profileList").querySelectorAll("[data-delete-profile]").forEach(b=>b.addEventListener("click",()=>{store.write("profiles",arr.filter(p=>p.id!==Number(b.dataset.deleteProfile)));renderProfiles();toast("Profile deleted")}))}
+function renderExplorer(){$("explorerGrid").innerHTML=Object.entries(MODEL_DATA).map(([name,d])=>`<article class="toolcard"><div class="tag" style="align-self:flex-start">MODEL FAMILY</div><h3>${name}</h3><p>${d.description}<br><br><b>Useful starting points</b><br>${d.strengths.map(escapeHtml).join(" · ")}</p><button class="secondary" data-explore="${name}">Open in Studio ↗</button></article>`).join("");$("explorerGrid").querySelectorAll("[data-explore]").forEach(b=>b.addEventListener("click",()=>{selectModel(b.dataset.explore);setPage("studio")}))}
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function escapeAttr(s){return escapeHtml(s)}
+$("exportData").addEventListener("click",()=>{const data={profiles:store.read("profiles"),workflows:store.read("workflows"),exportedAt:new Date().toISOString()};downloadText("mindcore-workspace-backup.json",JSON.stringify(data,null,2));toast("Workspace backup exported")});
+$("clearData").addEventListener("click",()=>{if(!confirm("Delete all MINDCORE profiles and workflows stored in this browser? This cannot be undone."))return;localStorage.removeItem("mindcore_profiles");localStorage.removeItem("mindcore_workflows");renderProfiles();renderWorkflows();toast("Local workspace data cleared")});
+
+// PROOFLOOP: transparent, human-scored benchmark comparison.
+const proofRubric=["Accuracy & claim safety","Task completion","Audience & brand fit","Clarity & usefulness"];
+function makeRatings(){["A","B"].forEach(side=>{$("ratings"+side).innerHTML=proofRubric.map((label,i)=>`<div class="field"><label>${label.toUpperCase()}</label><input type="range" min="1" max="5" value="3" class="range proof-rating" data-side="${side}" data-index="${i}"><div class="rangeinfo"><span>1 · Weak</span><span id="rating${side}${i}">3 / 5</span><span>5 · Excellent</span></div></div>`).join("")});document.querySelectorAll(".proof-rating").forEach(el=>el.addEventListener("input",()=>{$("rating"+el.dataset.side+el.dataset.index).textContent=el.value+" / 5";calculateProof(false)}))}
+function proofScore(side){const vals=[...document.querySelectorAll(`.proof-rating[data-side="${side}"]`)].map(x=>Number(x.value));return Math.round(vals.reduce((a,b)=>a+b,0)/(vals.length*5)*100)}
+function calculateProof(show=true){const a=proofScore("A"),b=proofScore("B");$("scoreA").textContent=a+" / 100";$("scoreB").textContent=b+" / 100";const hasA=$("proofResponseA").value.trim().length>0,hasB=$("proofResponseB").value.trim().length>0;let msg="Scores are provisional until both responses are pasted.";if(hasA&&hasB){const winner=a===b?"The two versions are tied under your current ratings.":a>b?$("proofLabelA").value+" scores higher by "+(a-b)+" points.":$("proofLabelB").value+" scores higher by "+(b-a)+" points.";msg=`COMPARISON RESULT
+
+${winner}
+
+${$("proofLabelA").value}: ${a}/100
+${$("proofLabelB").value}: ${b}/100
+
+RUBRIC
+${proofRubric.map((x,i)=>`${x}: A ${document.querySelectorAll('.proof-rating[data-side="A"]')[i].value}/5 · B ${document.querySelectorAll('.proof-rating[data-side="B"]')[i].value}/5`).join("\n")}
+
+INTERPRETATION
+This score reflects the human ratings entered by your team. It is not an independent factual verification or an automated AI evaluation.`}$("proofVerdict").textContent=msg;if(show&&(!hasA||!hasB))toast("Paste both model responses before comparing.");return {a,b,msg,hasA,hasB}}
+function renderProofHistory(){const arr=store.read("proofruns");$("proofRuns").textContent=arr.length;$("proofBest").textContent=arr.length?Math.max(...arr.flatMap(x=>[x.a,x.b]))+"/100":"—";$("proofHistory").innerHTML=arr.length?arr.map(x=>`<div class="listitem"><div><strong>${escapeHtml(x.name)}</strong><p>${escapeHtml(x.labelA)}: ${x.a}/100 · ${escapeHtml(x.labelB)}: ${x.b}/100 · ${escapeHtml(x.date)}</p></div><span class="tag">SAVED TEST</span></div>`).join(""):`<div class="empty">No test runs saved yet. Your comparisons will appear here.</div>`}
+$("scoreProof").addEventListener("click",()=>calculateProof(true));
+$("saveProof").addEventListener("click",()=>{const r=calculateProof(true);if(!r.hasA||!r.hasB)return;const arr=store.read("proofruns");arr.unshift({id:Date.now(),name:$("proofName").value,labelA:$("proofLabelA").value,labelB:$("proofLabelB").value,a:r.a,b:r.b,date:new Date().toLocaleDateString()});store.write("proofruns",arr);renderProofHistory();toast("Comparison saved locally")});
+$("clearProof").addEventListener("click",()=>{$("proofResponseA").value="";$("proofResponseB").value="";$("proofVerdict").textContent="Add both responses, rate them against the rubric and calculate a comparison.";toast("Responses cleared")});
+makeRatings();renderProofHistory();
+
+renderTools();renderSteps();generate();renderProfiles();renderWorkflows();
+</script>
+</body>
+</html>
